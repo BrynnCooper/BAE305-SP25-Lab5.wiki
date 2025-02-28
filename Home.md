@@ -7,7 +7,7 @@ Elizabeth’s and Brynn's Lab 5 Report
 
 # Summary
 
-The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM. Finally, we created a repository in Git Hub to store the lab reports. This report is stored in this repository as a wiki.
+The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM.
 
 # Materials
 
@@ -19,14 +19,33 @@ The goal of this lab is to learn how to use microcontrollers to turn on and off 
 6. A momentary button
 
 # Assembly Procedures
-Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
-You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
 
-1. What *YOU* did. How *YOU* did it.
-2. We solder the resistors to a solder bread board.
-- We set the temperature of the soldering iron to 700 &deg;C.
-- We tinned the soldering iron.
-- We made contact of the soldering iron, the component to be soldered, and some solder. Below is a picture.
+**Part 1 - Blinking LED**
+
+1. First, we attached the redboard and breadboard onto the base from the sparkfun kit. 
+
+2. Next, we connected the redboard to the computer and started the Arduino IDE. 
+
+3. To set up the Arduino IDE program, we selected the Arduino UNO board and COM4 from the tools tab. 
+
+4. We opened the blink program on Arduino IDE, which blinked the LED. The two major sections of this program were the setup function and a loop. The setup function ran when we reset or powered the circuit, and the loop contained the blinking instructions and ran over and over again until the program was reset or turned off. 
+
+The code is shown below: 
+
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(1000);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(1000);                      // wait for a second
+}
+
+Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. 
 
 # Test Equipment
 
