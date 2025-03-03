@@ -51,6 +51,45 @@ void loop() {
 
 6. Next, we opened the sample program Analog Read Serial and ran it on the Arduino. The code is shown below:
 
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);  // delay in between reads for stability
+}
+
+7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code we used is shown below: 
+
+2.	void setup() {
+3.	  // initialize serial communication at 9600 bits per second:
+4.	  Serial.begin(9600);
+5.	  pinMode(LED_BUILTIN, OUTPUT);
+6.	}
+7.	
+8.	// the loop routine runs over and over again forever:
+9.	void loop() {
+10.	  // read the input on analog pin 0:
+11.	  int sensorValue = analogRead(A0);
+12.	  // print out the value you read:
+13.	  Serial.println(sensorValue);
+14.	 
+15.	
+16.	  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+17.	  delay(sensorValue);                      // wait for a second
+18.	  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+19.	  delay(sensorValue);                      // wait for a second
+20.}
+
+**Part 3 - Controlling an LED with a photoresistor**
+
+
 # Test Equipment
 
 1. Oscilloscope Tektronix TS2012
