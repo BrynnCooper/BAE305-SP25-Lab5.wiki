@@ -45,7 +45,11 @@ void loop() {
   delay(1000);                      // wait for a second
 }
 
-Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. 
+5. Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. We decreased the values in the loop section of our code from 1000 to 5. 
+
+**Part 2 - Controlling an LED with a potentiometer**
+
+6. Next, we opened the sample program Analog Read Serial and ran it on the Arduino. The code is shown below:
 
 # Test Equipment
 
