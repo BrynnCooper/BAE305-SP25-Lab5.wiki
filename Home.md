@@ -33,16 +33,25 @@ The goal of this lab is to learn how to use microcontrollers to turn on and off 
 The code is shown below: 
 
 void setup() {
+
   // initialize digital pin LED_BUILTIN as an output.
+
   pinMode(LED_BUILTIN, OUTPUT);
+
 }
 
 // the loop function runs over and over again forever
+
 void loop() {
+
   digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+
   delay(1000);                      // wait for a second
+
   digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+
   delay(1000);                      // wait for a second
+
 }
 
 5. Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. We decreased the values in the loop section of our code from 1000 to 5. 
@@ -52,37 +61,63 @@ void loop() {
 6. Next, we opened the sample program Analog Read Serial and ran it on the Arduino. The code is shown below:
 
 void setup() {
+
   // initialize serial communication at 9600 bits per second:
+
   Serial.begin(9600);
+
 }
 
 // the loop routine runs over and over again forever:
+
 void loop() {
+
   // read the input on analog pin 0:
+
   int sensorValue = analogRead(A0);
+
   // print out the value you read:
+
   Serial.println(sensorValue);
+
   delay(1);  // delay in between reads for stability
+
 }
 
 7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code we used is shown below: 
 
 void setup() {
+
   // initialize serial communication at 9600 bits per second:
+
   Serial.begin(9600);
+
   pinMode(LED_BUILTIN, OUTPUT);
+
 }
 
+
 // the loop routine runs over and over again forever:
+
 void loop() {
+
   // read the input on analog pin 0:
+
   int sensorValue = analogRead(A0);
+
   // print out the value you read:
+
   Serial.println(sensorValue);
  
 
-  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)  delay(sensorValue);                      // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level) 
+
+ delay(sensorValue);                      // wait for a second
+
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  
+
+delay(sensorValue);                      // wait for a second
+
 }
 
 **Part 3 - Controlling an LED with a photoresistor**
@@ -92,36 +127,63 @@ void loop() {
 8. Next, we programmed an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on. The code we used is shown below: 
 
 if(
+
 logic statement){
+
 //run if true
+
 }
+
 else{
+
 //run if false
+
 }
+
 
 void setup() {
+
   // initialize serial communication at 9600 bits per second:
+
   Serial.begin(9600);
+
+
   pinMode(LED_BUILTIN, OUTPUT);
+
 }
 
+
 // the loop routine runs over and over again forever:
+
 void loop() {
+
   // read the input on analog pin 0:
+
   int sensorValue = analogRead(A0);
+
   // print out the value you read:
+
   Serial.println(sensorValue);
+
  
  if(
+
 sensorValue < 800){  
+
   digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+
                     // wait for a second
+
 //run if true
+
 }
+
 else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
  
 //run if false
+
 }
+
 }
 
 **Part 4 - LED dimmer using PWM**
@@ -129,17 +191,27 @@ else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltag
 9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to ..., which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
 
 void setup() {
+
   // initialize serial communication at 9600 bits per second:
+
   Serial.begin(9600);
+
   pinMode(LED_BUILTIN, OUTPUT);
+
 }
 
 
+
 // the loop routine runs over and over again forever:
+
 void loop() {
+
   // read the input on analog pin 0:
+
   int sensorValue = analogRead(A0);
+
   // print out the value you read:
+
   Serial.println(sensorValue);
  
 
