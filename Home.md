@@ -67,27 +67,89 @@ void loop() {
 
 7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code we used is shown below: 
 
-2.	void setup() {
-3.	  // initialize serial communication at 9600 bits per second:
-4.	  Serial.begin(9600);
-5.	  pinMode(LED_BUILTIN, OUTPUT);
-6.	}
-7.	
-8.	// the loop routine runs over and over again forever:
-9.	void loop() {
-10.	  // read the input on analog pin 0:
-11.	  int sensorValue = analogRead(A0);
-12.	  // print out the value you read:
-13.	  Serial.println(sensorValue);
-14.	 
-15.	
-16.	  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
-17.	  delay(sensorValue);                      // wait for a second
-18.	  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
-19.	  delay(sensorValue);                      // wait for a second
-20.}
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+ 
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  delay(sensorValue);                      // wait for a second
+}
 
 **Part 3 - Controlling an LED with a photoresistor**
+
+7. Next, we used the same program from the step above and replaced the potentiometer with a photoresistor in series with a 10k resistor. We connected the 5V pin to the photoresistor, ground to the resistor, and A0 to the node between them. The analog input was connected to the node between the photoresistor and the resistor. 
+
+8. Next, we programmed an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on. The code we used is shown below: 
+
+if(
+logic statement){
+//run if true
+}
+else{
+//run if false
+}
+
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+ 
+ if(
+sensorValue < 800){  
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+                    // wait for a second
+//run if true
+}
+else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+ 
+//run if false
+}
+}
+
+**Part 4 - LED dimmer using PWM**
+
+9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to ..., which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
+
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+ 
+
+  int mappedValue = map(sensorValue, 0, 1023, 0, 255);
+
+  analogWrite(6, mappedValue);
+
+}
+
+10. Finally, we connected the oscilloscope to the LED pin by connecting the positive wire of the oscilloscope to the LED and the negative wire to ground. 
 
 
 # Test Equipment
