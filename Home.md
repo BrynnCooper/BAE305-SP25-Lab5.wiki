@@ -18,7 +18,7 @@ The goal of this lab is to learn how to use microcontrollers to turn on and off 
 5. A 10k Ohm Potentiometer
 6. A momentary button
 
-# Assembly Procedures
+# Methods
 
 **Part 1 - Blinking LED**
 
@@ -224,46 +224,46 @@ void loop() {
 10. Finally, we connected the oscilloscope to the LED pin by connecting the positive wire of the oscilloscope to the LED and the negative wire to ground. 
 
 
-# Test Equipment
+# Results
 
-1. Oscilloscope Tektronix TS2012
-2. Computer running Arduino IDE
 
-# Test Procedures
-This section deals with the method for obtaining your results. Make sure to be clear and concise such that a student next year can replicate the laboratory. How did you test the system to get your results.
-* To measure the equivalent resistance we placed the DMM in terminal X of R1 and terminal X on R3.
-* To measure the capacitance of the capacitor we used the DMM in mode X.
 
-# Test Results
-The results obtained for step 1.1 of this lab are shown in the table below.
-
-**Resistor Values Table**
-|Expected Value (&Omega;)|Measured Value (&Omega;)|Within Tolerance|
-|----------|----------|----------|
-|100K|99.89K|Yes|
-|21|45|No|
-   
-2. The results obtained for step 1.2 of this lab are shown in the table below.
-
-**Capacitor Values Table**
-|Expected Value (&mu;F)|Measured Value (&mu;F)|Within Tolerance|
-|----------|----------|----------|
-|1|1.05|Yes|
-|0.0002|0.032|No|
-
-3. The code we wrote had several bugs but with some help we made it work. The values displayed for the sensor measurement were XX.XX for a physical distance of XX.XX
 
 # Discussion
-Answer every the lab questions in this section. You should do it within a written paragraph like the next one.
 
-We were able to measure all the resistors and found out that only R5's value was not whithin the tolerance as shown in table X
+Question 1: Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated
 
-Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
+Decrease the values in the loop section of code (went from 1000 to 5) 
+a.	What is the value of your delay now?
 
-Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
+Originally, the value of the delay was 1000. After we changed it, it was 5 and the LED stayed illuminated. 
+
+b.	What field may this “persistence of vision” play a greater role in?
+
+This "persistence of vision" may play a greater role in computer and phone screens. Computers and phones are being sent different values very quickly to display different things, but this persistence of vision helps the screens look continuous even though the values behind the screen are changing very quickly to display different things. 
+
+Question 2: 
+a.	What is the difference between an analog and a digital signal?
+
+Analog signals are a continuous sine curve, while digital signals are either yes or no or 0 to 1. Digital signals are more accurate, while analog signals better represent real world phenomena. 
+
+b.	In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?
+
+A few real world analog signals are sound waves, radio waves, voltage through telephones, and television. Often, the only two states which can be conveyed by digital signals are on and off. This is often seen in computers and smart phones/watches. 
+
+c.	What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?
+
+As we moved the potentiometer to control the LED, the output values for the serial monitor refresh rate increase and decrease depending on which way you turn the potentiometer. 
+
+Question 3: Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?
+
+Yes, the LED does turn on immediately after blocking the light. When you remove the object, the LED does turn off immediately because the light change is immediately sensed by the photoresistor and it is below the threshold in the code. When it is covered, the voltage is higher, so it turns on. 
+
+Question 4: Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.
+
+The LED brightness gets brighter as the graph gets wider on the oscilloscope, which happens as you turn the potentiometer to increase the voltage. 
+
 
 # Conclusion
-Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
 
-In summary, we measured the resistance using the DMM we found out that most of the resistors fell within the tolerance.
-We also used a sensor and an Arduino controller to read a physical value. The error was acceptable/ too large. I think the resistance and capacitance measurements were long and repetitive, a better use of this time would have been to use the mathematical options of the oscilloscope.
+In conclusion, we learned how to use arduino uno to program different circuits. First, we learned how to blink an LED with a delay of our choosing using the arduino code. Next, we learned how to control an LED with a potentiometer which brightened and dimmed the LED. Next, we learned how to control an LED with a photoresistor by controlling when the LED was on depending on the brightness sensed by the photoresistor. Finally, we dimmed an LED using pulse width modulation. 
