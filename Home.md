@@ -32,6 +32,7 @@ The goal of this lab is to learn how to use microcontrollers to turn on and off 
 
 The code is shown below: 
 
+```c++
 void setup() {
 
   // initialize digital pin LED_BUILTIN as an output.
@@ -83,9 +84,11 @@ void loop() {
   delay(1);  // delay in between reads for stability
 
 }
+```
 
 7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code we used is shown below: 
 
+```c++
 void setup() {
 
   // initialize serial communication at 9600 bits per second:
@@ -119,6 +122,7 @@ void loop() {
 delay(sensorValue);                      // wait for a second
 
 }
+```
 
 **Part 3 - Controlling an LED with a photoresistor**
 
@@ -126,6 +130,7 @@ delay(sensorValue);                      // wait for a second
 
 8. Next, we programmed an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on. The code we used is shown below: 
 
+```c++
 if(
 
 logic statement){
@@ -185,6 +190,7 @@ else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltag
 }
 
 }
+```
 
 **Part 4 - LED dimmer using PWM**
 
@@ -232,6 +238,7 @@ void loop() {
 
 // the loop function runs over and over again forever
 
+```c++
 void loop() {
 
   digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
@@ -243,6 +250,7 @@ void loop() {
   delay(5);                      // wait for a second
 
 }
+```
 
 **Part 2: Controlling an LED with a Potentiometer**
 
