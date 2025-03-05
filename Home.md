@@ -54,13 +54,19 @@ void loop() {
   delay(1000);                      // wait for a second
 
 }
+```
 
-5. Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. We decreased the values in the loop section of our code from 1000 to 5. 
+5. Next, we connected a 330 Resistor and an LED in serious to pin 13 on our Redboard. We decreased the values in the loop section of our code from 1000 to 5. The image of our circuit is shown below.
+
+![image](https://github.com/user-attachments/assets/3fb80e0d-9fb8-43bb-ba32-740f8f8e88aa)
+
+_Figure 1: Blinking an LED Circuit_
 
 **Part 2 - Controlling an LED with a potentiometer**
 
 6. Next, we opened the sample program Analog Read Serial and ran it on the Arduino. The code is shown below:
 
+```c++
 void setup() {
 
   // initialize serial communication at 9600 bits per second:
@@ -124,9 +130,17 @@ delay(sensorValue);                      // wait for a second
 }
 ```
 
+![image](https://github.com/user-attachments/assets/9cb92ef9-5077-4363-b761-1f4cecd8ad01)
+
+_Figure 2: Control an LED with a Potentiometer Circuit_
+
 **Part 3 - Controlling an LED with a photoresistor**
 
-7. Next, we used the same program from the step above and replaced the potentiometer with a photoresistor in series with a 10k resistor. We connected the 5V pin to the photoresistor, ground to the resistor, and A0 to the node between them. The analog input was connected to the node between the photoresistor and the resistor. 
+7. Next, we used the same program from the step above and replaced the potentiometer with a photoresistor in series with a 10k resistor. We connected the 5V pin to the photoresistor, ground to the resistor, and A0 to the node between them. The analog input was connected to the node between the photoresistor and the resistor. Below is a figure of our circuit.
+
+![image](https://github.com/user-attachments/assets/c4664e8b-98a5-498b-a596-1428d5e1e0b3)
+
+_Figure 3: Control an LED with a photoresistor Circuit_
 
 8. Next, we programmed an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on. The code we used is shown below: 
 
