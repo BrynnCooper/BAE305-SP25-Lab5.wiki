@@ -7,7 +7,7 @@ Elizabeth’s and Brynn's Lab 5 Report
 
 # Summary
 
-The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM.
+The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM. Finally, we created a repository in github to store the lab reports. This report is stored in this repository as a wiki.
 
 # Materials
 
@@ -196,6 +196,7 @@ else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltag
 
 9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to ..., which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
 
+```c++
 void setup() {
 
   // initialize serial communication at 9600 bits per second:
@@ -226,6 +227,7 @@ void loop() {
   analogWrite(6, mappedValue);
 
 }
+```
 
 10. Finally, we connected the oscilloscope to the LED pin by connecting the positive wire of the oscilloscope to the LED and the negative wire to ground. 
 
@@ -257,35 +259,37 @@ void loop() {
 
 # Discussion
 
-Question 1: Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated
+**Question 1: Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated.**
 
 Decrease the values in the loop section of code (went from 1000 to 5) 
-a.	What is the value of your delay now?
+
+**a.	What is the value of your delay now?**
 
 Originally, the value of the delay was 1000. After we changed it, it was 5 and the LED stayed illuminated. 
 
-b.	What field may this “persistence of vision” play a greater role in?
+**b.	What field may this “persistence of vision” play a greater role in?**
 
 This "persistence of vision" may play a greater role in computer and phone screens. Computers and phones are being sent different values very quickly to display different things, but this persistence of vision helps the screens look continuous even though the values behind the screen are changing very quickly to display different things. 
 
-Question 2: 
-a.	What is the difference between an analog and a digital signal?
+**Question 2:** 
+
+**a.	What is the difference between an analog and a digital signal?**
 
 Analog signals are a continuous sine curve, while digital signals are either yes or no or 0 to 1. Digital signals are more accurate, while analog signals better represent real world phenomena. 
 
-b.	In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?
+**b.	In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?**
 
 A few real world analog signals are sound waves, radio waves, voltage through telephones, and television. Often, the only two states which can be conveyed by digital signals are on and off. This is often seen in computers and smart phones/watches. 
 
-c.	What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?
+**c.	What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?**
 
 As we moved the potentiometer to control the LED, the output values for the serial monitor refresh rate increase and decrease depending on which way you turn the potentiometer. 
 
-Question 3: Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?
+**Question 3: Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?**
 
 Yes, the LED does turn on immediately after blocking the light. When you remove the object, the LED does turn off immediately because the light change is immediately sensed by the photoresistor and it is below the threshold in the code. When it is covered, the voltage is higher, so it turns on. 
 
-Question 4: Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.
+**Question 4: Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.**
 
 The LED brightness gets brighter as the graph gets wider on the oscilloscope, which happens as you turn the potentiometer to increase the voltage. 
 
