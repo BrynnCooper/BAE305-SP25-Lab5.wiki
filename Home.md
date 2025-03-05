@@ -280,7 +280,7 @@ void loop() {
 
 **Part 2: Controlling an LED with a Potentiometer**
 
-1. The modified code is shown below:
+1. To control an LED with a Potentiometer we had to combine the codes for the Analog Read Serial and the Blink LED code. However, we had to modify this code slightly to work. For example, instead of delay(1000) we changed it to delay(sensorValue) so the blinking of the light would be dependent on the potentiometer value. Furthermore, we got rid of one void loop and void setup equation as there can only be one of these equations per code. Finally, we deleted delay(1) as we don't need a delay between reads anymore. The modified code is shown below:
 
 
 ```c++
@@ -318,6 +318,12 @@ delay(sensorValue);                      // wait for a second
 
 }
 ```
+We found that this code made it so that when the potentiometer was turned, the blinking of the LED changed. When we increased the resistance of the potentiometer, the LED blinked more slowly and vice versa. The serial monitor also displayed values corresponding to the potentiometer value.
+
+**Part 3: Controlling an LED with a Photoresistor**
+
+1. 
+
 
 
 
