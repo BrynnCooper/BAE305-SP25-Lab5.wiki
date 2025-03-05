@@ -226,7 +226,25 @@ void loop() {
 
 # Results
 
+**Part 1: Blinking an LED**
 
+1. The blink program that we downloaded to the Arduino successfully blinked the LED. We also changed the values for blinking in the loop section of the code to change the duration of the delay. The value 5 in the code below is what we changed from 1000 to 5 to decrease the blinking speed. 
+
+// the loop function runs over and over again forever
+
+void loop() {
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+
+  delay(5);                      // wait for a second
+
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+
+  delay(5);                      // wait for a second
+
+}
+
+**Part 2: Controlling an LED with a Potentiometer**
 
 
 # Discussion
