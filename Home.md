@@ -152,30 +152,14 @@ _Figure 2: Control an LED with a Potentiometer Circuit_
 
 _Figure 3: Control an LED with a photoresistor Circuit_
 
-8. Next, we programmed an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on. The code we used is shown below: 
+8. Next, we pulled up the modified code from part two. The original code is below. Our objective was to program an if else statement to turn on the LED only when the light sensed by the photoresistor was low. For example, when an object was directly in front of the photoresistor, the LED would turn on.
 
 ```c++
-if(
-
-logic statement){
-
-//run if true
-
-}
-
-else{
-
-//run if false
-
-}
-
-
 void setup() {
 
   // initialize serial communication at 9600 bits per second:
 
   Serial.begin(9600);
-
 
   pinMode(LED_BUILTIN, OUTPUT);
 
@@ -193,32 +177,22 @@ void loop() {
   // print out the value you read:
 
   Serial.println(sensorValue);
-
  
- if(
 
-sensorValue < 800){  
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level) 
 
-  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+ delay(sensorValue);                      // wait for a second
 
-                    // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  
 
-//run if true
-
-}
-
-else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
- 
-//run if false
-
-}
+delay(sensorValue);                      // wait for a second
 
 }
 ```
 
 **Part 4 - LED dimmer using PWM**
 
-9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to pin 6, which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
+9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to pin 6, which is PWM capable. We also pulled up the original code used in part 2 to expand upon in our results. The original code is shown below:
 
 ```c++
 void setup() {
@@ -227,11 +201,7 @@ void setup() {
 
   Serial.begin(9600);
 
-  pinMode(LED_BUILTIN, OUTPUT);
-
 }
-
-
 
 // the loop routine runs over and over again forever:
 
@@ -244,11 +214,8 @@ void loop() {
   // print out the value you read:
 
   Serial.println(sensorValue);
- 
 
-  int mappedValue = map(sensorValue, 0, 1023, 0, 255);
-
-  analogWrite(6, mappedValue);
+  delay(1);  // delay in between reads for stability
 
 }
 ```
@@ -322,9 +289,86 @@ We found that this code made it so that when the potentiometer was turned, the b
 
 **Part 3: Controlling an LED with a Photoresistor**
 
-1. 
+1. To control an LED with a photoresistor we used the modified code from part 2 to create an if else statement. From the original code we had to change some things in order to do this. First, we added an if statement to where if sensorValue < 800, the LED would turn on with the original digitalWrite(LED,BULLTIN, HIGH) code. Furthermore, we added an else statement pertaining to turning the LED off with the original digitalWrite(LED,BULLTIN, LOW) code. Finally, we deleted the delay sensorValue codes. The modified code is below:
 
+```c++
+void setup() {
 
+  // initialize serial communication at 9600 bits per second:
+
+  Serial.begin(9600);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+}
+
+// the loop routine runs over and over again forever:
+
+void loop() {
+
+  // read the input on analog pin 0:
+
+  int sensorValue = analogRead(A0);
+
+  // print out the value you read:
+
+  Serial.println(sensorValue);
+ 
+ if(sensorValue < 800){  
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+
+                    // wait for a second
+
+//run if true
+
+}
+
+else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+ 
+//run if false
+
+}
+
+}
+```
+With this modified code we found that when a hand or object was placed over the photoresistor, the LED would turn on. However, when the object or hand was removed, the LED would turn off instantly. The minimum analog value was 0 with a cloth covering all sides and the maximum was 1005 with a flashlight shining on it.   
+
+**Part 4: LED dimmer using PWM**
+
+1. To dim the LED using PWM we started with the original code used in part 2. To dim the LED we added the pinMode function and deleted the delay(1) from the modified code in Part 2. Furthermore, we added the mappedValue function to read the value on the oscilloscope. We also adjusted the analogWrite function to read the value on the o-scope and pin 6. Finally, we read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
+
+```c++
+void setup() {
+
+  // initialize serial communication at 9600 bits per second:
+
+  Serial.begin(9600);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+}
+
+// the loop routine runs over and over again forever:
+
+void loop() {
+
+  // read the input on analog pin 0:
+
+  int sensorValue = analogRead(A0);
+
+  // print out the value you read:
+
+  Serial.println(sensorValue);
+ 
+
+  int mappedValue = map(sensorValue, 0, 1023, 0, 255);
+
+  analogWrite(6, mappedValue);
+
+}
+```
+With this code, we found that as the potentiometer was adjusted, the brightness of the LED smoothly increased or decreased. On the o-scope, the PWM signal showed a wider pulse when the LED was brighter and a narrower pulse when it was dimmer. 
 
 
 # Discussion
