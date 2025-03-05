@@ -92,19 +92,36 @@ void loop() {
 }
 ```
 
-7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code we used is shown below: 
-
+7. Next, we kept our previous circuit and connected the potentiometer to 5V and ground with the variable resistance pin connected to A0. We assured that this program was working properly by verifying that the Baud Rate on the serial monitor was 9600bps. We included the code to control the LED and set the blinking time to the value read on the potentiometer. The code with both of the combined original codes is below:
 ```c++
+void setup() {
+
+  // initialize digital pin LED_BUILTIN as an output.
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+}
+
+// the loop function runs over and over again forever
+
+void loop() {
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+
+  delay(1000);                      // wait for a second
+
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+
+  delay(1000);                      // wait for a second
+
+}
 void setup() {
 
   // initialize serial communication at 9600 bits per second:
 
   Serial.begin(9600);
 
-  pinMode(LED_BUILTIN, OUTPUT);
-
 }
-
 
 // the loop routine runs over and over again forever:
 
@@ -117,15 +134,8 @@ void loop() {
   // print out the value you read:
 
   Serial.println(sensorValue);
- 
 
-  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level) 
-
- delay(sensorValue);                      // wait for a second
-
-  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  
-
-delay(sensorValue);                      // wait for a second
+  delay(1);  // delay in between reads for stability
 
 }
 ```
@@ -268,9 +278,47 @@ void loop() {
 }
 ```
 
-
-
 **Part 2: Controlling an LED with a Potentiometer**
+
+1. The modified code is shown below:
+
+
+```c++
+void setup() {
+
+  // initialize serial communication at 9600 bits per second:
+
+  Serial.begin(9600);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+
+}
+
+
+// the loop routine runs over and over again forever:
+
+void loop() {
+
+  // read the input on analog pin 0:
+
+  int sensorValue = analogRead(A0);
+
+  // print out the value you read:
+
+  Serial.println(sensorValue);
+ 
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level) 
+
+ delay(sensorValue);                      // wait for a second
+
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW  
+
+delay(sensorValue);                      // wait for a second
+
+}
+```
+
 
 
 # Discussion
