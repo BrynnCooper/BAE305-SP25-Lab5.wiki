@@ -7,7 +7,7 @@ Elizabeth’s and Brynn's Lab 5 Report
 
 # Summary
 
-The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM. Finally, we created a repository in github to store the lab reports. This report is stored in this repository as a wiki.
+The goal of this lab is to learn how to use microcontrollers to turn on and off an LED. We measured LED intensity using a timer, a comparing circuit, and a PWM. Finally, we created a repository in github to store the lab reports. The outcome of this lab is successfully creating code and circuit configurations to blink an LED, control an LED, and dim an LED. This report is stored in this repository as a wiki.
 
 # Materials
 
@@ -250,7 +250,7 @@ void loop() {
 
 **Part 1: Blinking an LED**
 
-1. The blink program that we downloaded to the Arduino successfully blinked the LED. We also changed the values for blinking in the loop section of the code to change the duration of the delay. The value 5 in the code below is what we changed from 1000 to 5 to decrease the blinking speed. 
+1. The blink program that we downloaded to the Arduino successfully blinked the LED. We also changed the values for blinking in the loop section of the code to change the duration of the delay. The value 5 in the code below is what we changed from 1000 to 5 to decrease the blinking delay. 
 
 // the loop function runs over and over again forever
 
@@ -267,6 +267,8 @@ void loop() {
 
 }
 ```
+
+
 
 **Part 2: Controlling an LED with a Potentiometer**
 
