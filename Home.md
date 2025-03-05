@@ -208,7 +208,7 @@ else{ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltag
 
 **Part 4 - LED dimmer using PWM**
 
-9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to ..., which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
+9. Next, we remade the circuit from part 2 with the potentiometer, but we changed the LED pin to pin 6, which is PWM capable. We read the voltage from the potentiometer and mapped the voltage from 0 to 1023 to 0 to 255 using the function shown below: 
 
 ```c++
 void setup() {
